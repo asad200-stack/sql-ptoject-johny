@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Panel Rentals Management System - Project Report</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 2cm;
+            width: 210mm;
+            height: 297mm;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+        }
+        
+        .cover-page {
+            page-break-after: always;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(297mm - 4cm);
+            width: calc(210mm - 4cm);
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            box-sizing: border-box;
+        }
+        
+        .university-logo {
+            max-width: 300px;
+            margin-bottom: 30px;
+        }
+        
+        .cover-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1a237e;
+            margin: 40px 0 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .cover-subtitle {
+            font-size: 24px;
+            color: #3949ab;
+            margin-bottom: 60px;
+            font-weight: 300;
+        }
+        
+        .cover-info {
+            margin-top: 80px;
+            font-size: 18px;
+            line-height: 2;
+        }
+        
+        .cover-info p {
+            margin: 10px 0;
+        }
+        
+        .student-name {
+            font-weight: bold;
+            font-size: 20px;
+            color: #1a237e;
+        }
+        
+        .instructor-name {
+            font-weight: bold;
+            font-size: 18px;
+            color: #3949ab;
+        }
+        
+        .date {
+            margin-top: 40px;
+            font-size: 16px;
+            color: #666;
+        }
+        
+        .content-page {
+            page-break-after: always;
+            padding: 40px;
+            width: calc(210mm - 4cm);
+            min-height: calc(297mm - 4cm);
+            box-sizing: border-box;
+        }
+        
+        .content-page:last-child {
+            page-break-after: auto;
+        }
+        
+        h1 {
+            color: #1a237e;
+            font-size: 28px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3949ab;
+        }
+        
+        h2 {
+            color: #3949ab;
+            font-size: 22px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        h3 {
+            color: #5c6bc0;
+            font-size: 18px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+            font-size: 14px;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .table-container {
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 12px;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #3949ab;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f5f5f5;
+        }
+        
+        .code-block {
+            background-color: #f4f4f4;
+            border-left: 4px solid #3949ab;
+            padding: 15px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            overflow-x: auto;
+        }
+        
+        .highlight {
+            background-color: #fff9c4;
+            padding: 2px 4px;
+        }
+        
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .image-placeholder {
+            width: 100%;
+            height: 200px;
+            background-color: #e0e0e0;
+            border: 2px dashed #999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .last-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+            text-align: center;
+        }
+        
+        .last-page-image {
+            max-width: 400px;
+            margin: 30px 0;
+        }
+        
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+            
+            @page {
+                size: A4 portrait;
+                margin: 2cm;
+                width: 210mm;
+                height: 297mm;
+            }
+            
+            body {
+                width: 210mm;
+                margin: 0;
+                padding: 0;
+            }
+            
+            .cover-page {
+                page-break-after: always;
+                width: 210mm;
+                min-height: 297mm;
+                margin: 0;
+            }
+            
+            .content-page {
+                page-break-after: always;
+                width: 210mm;
+                min-height: 297mm;
+                margin: 0;
+            }
+            
+            .content-page:last-child {
+                page-break-after: auto;
+            }
+            
+            img {
+                max-width: 100% !important;
+                height: auto !important;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+    <script>
+        // Auto-load images when page loads
+        window.addEventListener('load', function() {
+            const paths = [
+                'unnamed.jpg',
+                'file:///C:/Users/asad2/OneDrive/سطح المكتب/unnamed.jpg',
+                'C:\\Users\\asad2\\OneDrive\\سطح المكتب\\unnamed.jpg'
+            ];
+            
+            // Load cover page image
+            const coverImg = document.querySelector('.cover-page .university-logo');
+            if (coverImg) {
+                let currentIndex = 0;
+                function tryNextPathCover() {
+                    if (currentIndex < paths.length) {
+                        coverImg.src = paths[currentIndex];
+                        currentIndex++;
+                    } else {
+                        coverImg.style.display = 'none';
+                        const placeholder = coverImg.nextElementSibling;
+                        if (placeholder) placeholder.style.display = 'flex';
+                    }
+                }
+                coverImg.onerror = tryNextPathCover;
+                coverImg.onload = function() {
+                    this.style.display = 'block';
+                };
+                coverImg.src = paths[0];
+            }
+            
+            // Load last page image
+            const lastPageImg = document.querySelector('.last-page-image[src]');
+            if (lastPageImg) {
+                const lastPagePaths = [
+                    'WhatsApp Image 2025-12-10 at 13.21.25_c7779d9f.jpg',
+                    'file:///C:/Users/asad2/Downloads/WhatsApp Image 2025-12-10 at 13.21.25_c7779d9f.jpg',
+                    'C:\\Users\\asad2\\Downloads\\WhatsApp Image 2025-12-10 at 13.21.25_c7779d9f.jpg'
+                ];
+                let currentIndex = 0;
+                function tryNextPath() {
+                    if (currentIndex < lastPagePaths.length) {
+                        lastPageImg.src = lastPagePaths[currentIndex];
+                        currentIndex++;
+                    } else {
+                        lastPageImg.style.display = 'none';
+                        const placeholder = lastPageImg.nextElementSibling;
+                        if (placeholder) placeholder.style.display = 'flex';
+                    }
+                }
+                lastPageImg.onerror = tryNextPath;
+                lastPageImg.onload = function() {
+                    this.style.display = 'block';
+                };
+                lastPageImg.src = lastPagePaths[0];
+            }
+        });
+    </script>
+</head>
+<body>
+    <!-- Cover Page -->
+    <div class="cover-page">
+        <img src="unnamed.jpg" 
+             alt="LCU Logo" 
+             class="university-logo" 
+             style="max-width: 300px; height: auto; display: block; margin: 0 auto 30px auto;"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <h1 class="cover-title">Media Panel Rentals<br>Management System</h1>
+        
+        <p class="cover-subtitle">Database Design & Implementation Project</p>
+        
+        <div class="cover-info">
+            <p><strong>Submitted by:</strong></p>
+            <p class="student-name">Hanna Wissam Hanna</p>
+            
+            <p style="margin-top: 40px;"><strong>Supervised by:</strong></p>
+            <p class="instructor-name">Dr. Mishel Abo Asali</p>
+            
+            <p class="date">Lebanese Canadian University<br>Faculty of Arts & Sciences<br>2024</p>
+        </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="content-page">
+        <h1>Table of Contents</h1>
+        <ol style="line-height: 2;">
+            <li>Introduction</li>
+            <li>Project Overview</li>
+            <li>System Requirements</li>
+            <li>Database Design</li>
+            <li>Entity Relationship Model</li>
+            <li>Database Schema</li>
+            <li>Implementation Details</li>
+            <li>Sample Data</li>
+            <li>Queries and Reports</li>
+            <li>Conclusion</li>
+            <li>References</li>
+        </ol>
+    </div>
+
+    <!-- Introduction -->
+    <div class="content-page">
+        <h1>1. Introduction</h1>
+        
+        <p>This project presents a comprehensive database management system designed for a media equipment rental business. The <strong>Media Panel Rentals Management System</strong> is a MySQL-based database solution that efficiently manages customers, equipment inventory, rental transactions, payments, and maintenance records.</p>
+        
+        <p>The system is designed to handle all aspects of a rental business, from customer registration to equipment tracking, rental processing, payment management, and maintenance scheduling. This project demonstrates the application of database design principles, normalization techniques, and SQL implementation in a real-world business scenario.</p>
+        
+        <h2>1.1 Project Objectives</h2>
+        <ul>
+            <li>Design a normalized database schema for a media equipment rental business</li>
+            <li>Implement proper relationships between entities using foreign keys</li>
+            <li>Create efficient database structures for data integrity and performance</li>
+            <li>Develop comprehensive queries for business operations and reporting</li>
+            <li>Provide a complete database solution ready for production use</li>
+        </ul>
+        
+        <h2>1.2 Scope</h2>
+        <p>The system covers the following business processes:</p>
+        <ul>
+            <li>Customer management and registration</li>
+            <li>Equipment inventory management</li>
+            <li>Rental transaction processing</li>
+            <li>Payment tracking and management</li>
+            <li>Equipment maintenance scheduling</li>
+            <li>Staff management</li>
+            <li>Business reporting and analytics</li>
+        </ul>
+    </div>
+
+    <!-- Project Overview -->
+    <div class="content-page">
+        <h1>2. Project Overview</h1>
+        
+        <p>The Media Panel Rentals Management System is designed to streamline operations for businesses that rent out media equipment such as LED panels, cameras, audio equipment, lighting systems, projectors, and related accessories. The system provides a centralized database solution that tracks all aspects of the rental business.</p>
+        
+        <h2>2.1 Business Context</h2>
+        <p>Media equipment rental businesses require efficient management of:</p>
+        <ul>
+            <li><strong>Customer Information:</strong> Contact details, rental history, and account status</li>
+            <li><strong>Equipment Inventory:</strong> Available items, condition, pricing, and availability status</li>
+            <li><strong>Rental Transactions:</strong> Rental dates, return dates, pricing, and terms</li>
+            <li><strong>Financial Records:</strong> Payments, deposits, refunds, and damage fees</li>
+            <li><strong>Maintenance:</strong> Equipment servicing, repairs, and scheduling</li>
+        </ul>
+        
+        <h2>2.2 System Features</h2>
+        <p>The database system provides the following key features:</p>
+        <ul>
+            <li>Comprehensive customer management with status tracking</li>
+            <li>Detailed equipment catalog with categories and specifications</li>
+            <li>Flexible rental pricing (daily, weekly, monthly rates)</li>
+            <li>Multi-payment method support</li>
+            <li>Automated calculation of totals, discounts, and taxes</li>
+            <li>Maintenance history and scheduling</li>
+            <li>Pre-built views for common queries</li>
+            <li>Extensive reporting capabilities</li>
+        </ul>
+    </div>
+
+    <!-- System Requirements -->
+    <div class="content-page">
+        <h1>3. System Requirements</h1>
+        
+        <h2>3.1 Technical Requirements</h2>
+        <ul>
+            <li><strong>Database Management System:</strong> MySQL 5.7+ or MySQL 8.0+</li>
+            <li><strong>Development Tool:</strong> MySQL Workbench</li>
+            <li><strong>Operating System:</strong> Windows, Linux, or macOS</li>
+            <li><strong>Storage:</strong> Minimum 100MB for database and sample data</li>
+        </ul>
+        
+        <h2>3.2 Functional Requirements</h2>
+        <p>The system must support:</p>
+        <ul>
+            <li>Customer registration and profile management</li>
+            <li>Equipment catalog management with categories</li>
+            <li>Rental transaction creation and tracking</li>
+            <li>Multiple payment methods and transaction types</li>
+            <li>Equipment condition tracking (before and after rental)</li>
+            <li>Maintenance scheduling and history</li>
+            <li>Staff management and assignment</li>
+            <li>Business reporting and analytics</li>
+        </ul>
+        
+        <h2>3.3 Data Integrity Requirements</h2>
+        <ul>
+            <li>Primary keys for all tables</li>
+            <li>Foreign key constraints to maintain referential integrity</li>
+            <li>Unique constraints on email addresses and serial numbers</li>
+            <li>NOT NULL constraints on required fields</li>
+            <li>ENUM types for status fields to ensure data consistency</li>
+            <li>Default values for common fields</li>
+        </ul>
+    </div>
+
+    <!-- Database Design -->
+    <div class="content-page">
+        <h1>4. Database Design</h1>
+        
+        <h2>4.1 Database Architecture</h2>
+        <p>The database follows a normalized relational design with the following structure:</p>
+        
+        <div class="table-container">
+            <table>
+                <tr>
+                    <th>Table Name</th>
+                    <th>Purpose</th>
+                    <th>Key Fields</th>
+                </tr>
+                <tr>
+                    <td>customers</td>
+                    <td>Stores customer information</td>
+                    <td>customer_id, email, phone, status</td>
+                </tr>
+                <tr>
+                    <td>equipment_categories</td>
+                    <td>Equipment classification</td>
+                    <td>category_id, category_name</td>
+                </tr>
+                <tr>
+                    <td>media_panels</td>
+                    <td>Equipment inventory</td>
+                    <td>panel_id, serial_number, availability_status</td>
+                </tr>
+                <tr>
+                    <td>staff</td>
+                    <td>Employee information</td>
+                    <td>staff_id, email, position, status</td>
+                </tr>
+                <tr>
+                    <td>rentals</td>
+                    <td>Rental transactions</td>
+                    <td>rental_id, customer_id, staff_id, status</td>
+                </tr>
+                <tr>
+                    <td>rental_items</td>
+                    <td>Items in each rental</td>
+                    <td>rental_item_id, rental_id, panel_id</td>
+                </tr>
+                <tr>
+                    <td>payments</td>
+                    <td>Payment records</td>
+                    <td>payment_id, rental_id, payment_method</td>
+                </tr>
+                <tr>
+                    <td>maintenance_logs</td>
+                    <td>Maintenance history</td>
+                    <td>maintenance_id, panel_id, maintenance_date</td>
+                </tr>
+            </table>
+        </div>
+        
+        <h2>4.2 Normalization</h2>
+        <p>The database is normalized to <strong>Third Normal Form (3NF)</strong> to eliminate redundancy and ensure data integrity:</p>
+        <ul>
+            <li><strong>First Normal Form (1NF):</strong> All attributes contain atomic values</li>
+            <li><strong>Second Normal Form (2NF):</strong> All non-key attributes are fully dependent on primary keys</li>
+            <li><strong>Third Normal Form (3NF):</strong> No transitive dependencies exist</li>
+        </ul>
+        
+        <h2>4.3 Relationships</h2>
+        <p>The database implements the following key relationships:</p>
+        <ul>
+            <li><strong>One-to-Many:</strong> Customer to Rentals, Staff to Rentals, Category to Equipment</li>
+            <li><strong>Many-to-Many:</strong> Rentals to Equipment (implemented through rental_items table)</li>
+            <li><strong>One-to-Many:</strong> Rental to Payments, Equipment to Maintenance Logs</li>
+        </ul>
+    </div>
+
+    <!-- Entity Relationship Model -->
+    <div class="content-page">
+        <h1>5. Entity Relationship Model</h1>
+        
+        <p>The Entity Relationship Diagram (ERD) illustrates the relationships between all entities in the system. The model shows how customers, staff, equipment, rentals, payments, and maintenance records are interconnected.</p>
+        
+        <h2>5.1 Entity Descriptions</h2>
+        
+        <h3>5.1.1 Customer Entity</h3>
+        <p>The <strong>customers</strong> table stores comprehensive customer information including personal details, contact information, registration date, and account status (Active, Inactive, Blacklisted).</p>
+        
+        <h3>5.1.2 Equipment Entity</h3>
+        <p>The <strong>media_panels</strong> table represents all rental equipment. Each item has a unique serial number, belongs to a category, and tracks condition and availability status.</p>
+        
+        <h3>5.1.3 Rental Entity</h3>
+        <p>The <strong>rentals</strong> table is the central transaction entity, linking customers and staff to rental transactions. It tracks rental dates, return dates, pricing, discounts, taxes, and payment status.</p>
+        
+        <h3>5.1.4 Payment Entity</h3>
+        <p>The <strong>payments</strong> table records all financial transactions related to rentals, supporting multiple payment methods and transaction types (deposits, partial payments, full payments, refunds, damage fees).</p>
+        
+        <h2>5.2 Relationship Cardinality</h2>
+        <ul>
+            <li>One Customer can have Many Rentals (1:N)</li>
+            <li>One Staff member can process Many Rentals (1:N)</li>
+            <li>One Rental can include Many Equipment Items (1:N via rental_items)</li>
+            <li>One Rental can have Many Payments (1:N)</li>
+            <li>One Equipment Item can have Many Maintenance Records (1:N)</li>
+            <li>One Category can have Many Equipment Items (1:N)</li>
+        </ul>
+        
+        <div class="image-placeholder" style="height: 300px;">
+            [ERD Diagram - Insert Entity Relationship Diagram Here]
+        </div>
+    </div>
+
+    <!-- Database Schema -->
+    <div class="content-page">
+        <h1>6. Database Schema</h1>
+        
+        <h2>6.1 Table Structures</h2>
+        
+        <h3>6.1.1 Customers Table</h3>
+        <div class="code-block">
+CREATE TABLE customers (
+    customer_id INT PRIMARY KEY AUTO_INCREMENT,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    address VARCHAR(255),
+    city VARCHAR(50),
+    state VARCHAR(50),
+    zip_code VARCHAR(10),
+    registration_date DATE NOT NULL,
+    status ENUM('Active', 'Inactive', 'Blacklisted') DEFAULT 'Active',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+        </div>
+        
+        <h3>6.1.2 Media Panels Table</h3>
+        <div class="code-block">
+CREATE TABLE media_panels (
+    panel_id INT PRIMARY KEY AUTO_INCREMENT,
+    category_id INT NOT NULL,
+    equipment_name VARCHAR(100) NOT NULL,
+    brand VARCHAR(50),
+    model VARCHAR(50),
+    serial_number VARCHAR(100) UNIQUE,
+    daily_rental_rate DECIMAL(10, 2) NOT NULL,
+    weekly_rental_rate DECIMAL(10, 2),
+    monthly_rental_rate DECIMAL(10, 2),
+    condition_status ENUM('Excellent', 'Good', 'Fair', 'Poor', 'Under Maintenance') DEFAULT 'Good',
+    availability_status ENUM('Available', 'Rented', 'Under Maintenance', 'Retired') DEFAULT 'Available',
+    purchase_date DATE,
+    purchase_price DECIMAL(10, 2),
+    notes TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (category_id) REFERENCES equipment_categories(category_id) ON DELETE RESTRICT
+);
+        </div>
+        
+        <h3>6.1.3 Rentals Table</h3>
+        <p>The rentals table includes comprehensive rental transaction information with automatic calculation fields for discounts and taxes.</p>
+        
+        <h2>6.2 Views</h2>
+        <p>The database includes three pre-built views for common queries:</p>
+        <ul>
+            <li><strong>v_available_equipment:</strong> Lists all available equipment with category information</li>
+            <li><strong>v_active_rentals:</strong> Shows all currently active and overdue rentals with customer and staff details</li>
+            <li><strong>v_rental_summary:</strong> Provides a summary of rentals with item counts and totals</li>
+        </ul>
+        
+        <h2>6.3 Indexes</h2>
+        <p>Strategic indexes are created on frequently queried columns to improve query performance:</p>
+        <ul>
+            <li>Index on rental_date for date-based queries</li>
+            <li>Index on status fields for filtering</li>
+            <li>Index on foreign key columns for join operations</li>
+        </ul>
+    </div>
+
+    <!-- Implementation Details -->
+    <div class="content-page">
+        <h1>7. Implementation Details</h1>
+        
+        <h2>7.1 Foreign Key Constraints</h2>
+        <p>All relationships are enforced using foreign key constraints with appropriate actions:</p>
+        <ul>
+            <li><strong>ON DELETE RESTRICT:</strong> Prevents deletion of parent records with child records</li>
+            <li><strong>ON DELETE CASCADE:</strong> Automatically deletes child records when parent is deleted (for rental_items and payments)</li>
+        </ul>
+        
+        <h2>7.2 Data Types</h2>
+        <p>Appropriate data types are used throughout the database:</p>
+        <ul>
+            <li><strong>INT:</strong> For IDs and numeric counts</li>
+            <li><strong>VARCHAR:</strong> For variable-length text fields</li>
+            <li><strong>DECIMAL(10,2):</strong> For monetary values ensuring precision</li>
+            <li><strong>DATE:</strong> For date-only fields</li>
+            <li><strong>DATETIME:</strong> For timestamp fields with time</li>
+            <li><strong>TIMESTAMP:</strong> For automatic timestamp tracking</li>
+            <li><strong>ENUM:</strong> For status fields with predefined values</li>
+            <li><strong>TEXT:</strong> For longer descriptive fields</li>
+        </ul>
+        
+        <h2>7.3 Default Values and Auto-increment</h2>
+        <p>The schema uses:</p>
+        <ul>
+            <li><strong>AUTO_INCREMENT:</strong> For primary keys to ensure uniqueness</li>
+            <li><strong>DEFAULT values:</strong> For status fields and timestamps</li>
+            <li><strong>CURRENT_TIMESTAMP:</strong> For automatic date/time tracking</li>
+        </ul>
+        
+        <h2>7.4 Business Rules Implementation</h2>
+        <p>Business rules are enforced through:</p>
+        <ul>
+            <li>UNIQUE constraints on email addresses and serial numbers</li>
+            <li>NOT NULL constraints on required fields</li>
+            <li>ENUM types to restrict status values</li>
+            <li>Foreign key constraints to maintain referential integrity</li>
+            <li>Check constraints through application logic</li>
+        </ul>
+    </div>
+
+    <!-- Sample Data -->
+    <div class="content-page">
+        <h1>8. Sample Data</h1>
+        
+        <h2>8.1 Data Population</h2>
+        <p>The database is populated with comprehensive sample data to demonstrate functionality:</p>
+        
+        <div class="table-container">
+            <table>
+                <tr>
+                    <th>Entity</th>
+                    <th>Sample Records</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>Customers</td>
+                    <td>10</td>
+                    <td>Various customer profiles with different statuses</td>
+                </tr>
+                <tr>
+                    <td>Staff</td>
+                    <td>5</td>
+                    <td>Different staff positions (Manager, Coordinator, Technician, etc.)</td>
+                </tr>
+                <tr>
+                    <td>Equipment Categories</td>
+                    <td>8</td>
+                    <td>LED Panels, Audio, Video, Lighting, Projectors, etc.</td>
+                </tr>
+                <tr>
+                    <td>Media Panels</td>
+                    <td>25+</td>
+                    <td>Various equipment items across all categories</td>
+                </tr>
+                <tr>
+                    <td>Rentals</td>
+                    <td>8</td>
+                    <td>Sample rental transactions with different statuses</td>
+                </tr>
+                <tr>
+                    <td>Payments</td>
+                    <td>15+</td>
+                    <td>Various payment transactions</td>
+                </tr>
+                <tr>
+                    <td>Maintenance Logs</td>
+                    <td>6</td>
+                    <td>Maintenance history records</td>
+                </tr>
+            </table>
+        </div>
+        
+        <h2>8.2 Data Relationships</h2>
+        <p>Sample data demonstrates all relationships:</p>
+        <ul>
+            <li>Customers with multiple rental histories</li>
+            <li>Rentals with multiple equipment items</li>
+            <li>Rentals with multiple payment records</li>
+            <li>Equipment with maintenance histories</li>
+            <li>Various rental statuses (Active, Completed, Overdue)</li>
+        </ul>
+    </div>
+
+    <!-- Queries and Reports -->
+    <div class="content-page">
+        <h1>9. Queries and Reports</h1>
+        
+        <h2>9.1 Query Categories</h2>
+        <p>The system includes over 30 pre-built queries organized into categories:</p>
+        
+        <h3>9.1.1 Customer Queries</h3>
+        <ul>
+            <li>List all active customers</li>
+            <li>Find customers by city</li>
+            <li>Customers with most rentals</li>
+            <li>Customer rental history</li>
+        </ul>
+        
+        <h3>9.1.2 Equipment Queries</h3>
+        <ul>
+            <li>List all available equipment</li>
+            <li>Equipment by category</li>
+            <li>Most rented equipment</li>
+            <li>Equipment condition reports</li>
+            <li>Equipment needing maintenance</li>
+        </ul>
+        
+        <h3>9.1.3 Rental Queries</h3>
+        <ul>
+            <li>All active rentals</li>
+            <li>Overdue rentals</li>
+            <li>Rentals by date range</li>
+            <li>Rental revenue by month</li>
+            <li>Rental summary with items</li>
+        </ul>
+        
+        <h3>9.1.4 Financial Queries</h3>
+        <ul>
+            <li>Payment summary by rental</li>
+            <li>Payments by method</li>
+            <li>Outstanding balances</li>
+            <li>Daily payment summary</li>
+            <li>Total revenue by period</li>
+            <li>Revenue by equipment category</li>
+            <li>Profitability analysis</li>
+        </ul>
+        
+        <h3>9.1.5 Analytical Queries</h3>
+        <ul>
+            <li>Equipment utilization rate</li>
+            <li>Customer lifetime value</li>
+            <li>Peak rental periods</li>
+            <li>Equipment availability forecast</li>
+        </ul>
+        
+        <h2>9.2 Example Query</h2>
+        <p>Sample query to find overdue rentals:</p>
+        <div class="code-block">
+SELECT 
+    r.rental_id,
+    r.expected_return_date,
+    DATEDIFF(CURRENT_DATE, r.expected_return_date) AS days_overdue,
+    CONCAT(c.first_name, ' ', c.last_name) AS customer_name,
+    c.email,
+    c.phone,
+    r.total_amount
+FROM rentals r
+INNER JOIN customers c ON r.customer_id = c.customer_id
+WHERE r.status = 'Active' 
+  AND r.expected_return_date < CURRENT_DATE
+  AND r.actual_return_date IS NULL
+ORDER BY days_overdue DESC;
+        </div>
+    </div>
+
+    <!-- Conclusion -->
+    <div class="content-page">
+        <h1>10. Conclusion</h1>
+        
+        <h2>10.1 Project Summary</h2>
+        <p>The Media Panel Rentals Management System successfully implements a comprehensive database solution for managing a media equipment rental business. The system demonstrates proper database design principles, normalization techniques, and practical SQL implementation.</p>
+        
+        <h2>10.2 Key Achievements</h2>
+        <ul>
+            <li>Designed and implemented a normalized database schema with 8 main tables</li>
+            <li>Established proper relationships using foreign key constraints</li>
+            <li>Created 3 pre-built views for common business queries</li>
+            <li>Implemented comprehensive sample data for testing and demonstration</li>
+            <li>Developed over 30 queries covering all business operations</li>
+            <li>Ensured data integrity through constraints and validation</li>
+        </ul>
+        
+        <h2>10.3 System Benefits</h2>
+        <p>The database system provides:</p>
+        <ul>
+            <li><strong>Efficiency:</strong> Streamlined operations for rental management</li>
+            <li><strong>Accuracy:</strong> Data integrity through proper constraints</li>
+            <li><strong>Flexibility:</strong> Support for various rental types and payment methods</li>
+            <li><strong>Scalability:</strong> Design that can accommodate business growth</li>
+            <li><strong>Reporting:</strong> Comprehensive queries for business analytics</li>
+        </ul>
+        
+        <h2>10.4 Future Enhancements</h2>
+        <p>Potential improvements for future development:</p>
+        <ul>
+            <li>Web-based user interface for easier access</li>
+            <li>Automated email notifications for overdue rentals</li>
+            <li>Barcode/QR code integration for equipment tracking</li>
+            <li>Advanced reporting dashboard</li>
+            <li>Integration with accounting systems</li>
+            <li>Mobile application for field staff</li>
+        </ul>
+        
+        <h2>10.5 Learning Outcomes</h2>
+        <p>This project provided valuable experience in:</p>
+        <ul>
+            <li>Database design and normalization</li>
+            <li>SQL programming and query optimization</li>
+            <li>Entity relationship modeling</li>
+            <li>Business requirements analysis</li>
+            <li>Database implementation and testing</li>
+        </ul>
+    </div>
+
+    <!-- References -->
+    <div class="content-page">
+        <h1>11. References</h1>
+        
+        <h2>11.1 Technical Documentation</h2>
+        <ul>
+            <li>MySQL 8.0 Reference Manual. Oracle Corporation, 2024.</li>
+            <li>MySQL Workbench Documentation. Oracle Corporation, 2024.</li>
+            <li>Database Design Fundamentals. Various academic sources.</li>
+        </ul>
+        
+        <h2>11.2 Database Design Principles</h2>
+        <ul>
+            <li>Normalization techniques (1NF, 2NF, 3NF)</li>
+            <li>Entity Relationship Modeling</li>
+            <li>Relational Database Design</li>
+            <li>SQL Best Practices</li>
+        </ul>
+        
+        <div class="footer">
+            <p>Media Panel Rentals Management System - Database Project</p>
+            <p>Hanna Wissam Hanna | Dr. Mishel Abo Asali</p>
+            <p>Lebanese Canadian University - Faculty of Arts & Sciences</p>
+            <p>2024</p>
+        </div>
+    </div>
+
+    <!-- Last Page with Image -->
+    <div class="content-page last-page">
+        <h1 style="border: none; margin-bottom: 40px;">Thank You</h1>
+        
+         <img src="WhatsApp Image 2025-12-10 at 13.21.25_c7779d9f.jpg" 
+              alt="LCU Logo" 
+              class="last-page-image" 
+              style="max-width: 400px; height: auto; display: block; margin: 0 auto;"
+              onerror="this.onerror=null; this.src='file:///C:/Users/asad2/Downloads/WhatsApp Image 2025-12-10 at 13.21.25_c7779d9f.jpg'; this.onerror=function(){this.style.display='none'; this.nextElementSibling.style.display='flex';};">
+         <div class="image-placeholder last-page-image" style="height: 250px; display: none;">
+             [LCU University Logo - Insert Image Here]
+         </div>
+        
+        <p style="font-size: 16px; color: #666; margin-top: 30px;">
+            Lebanese Canadian University<br>
+            Faculty of Arts & Sciences
+        </p>
+        
+        <div class="footer" style="margin-top: 60px;">
+            <p><strong>Media Panel Rentals Management System</strong></p>
+            <p>Database Design & Implementation Project</p>
+            <p style="margin-top: 20px;">Submitted by: Hanna Wissam Hanna</p>
+            <p>Supervised by: Dr. Mishel Abo Asali</p>
+            <p style="margin-top: 20px;">© 2025 Lebanese Canadian University</p>
+        </div>
+    </div>
+</body>
+</html>
+
